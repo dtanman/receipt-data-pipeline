@@ -1,0 +1,31 @@
+services:
+  db:
+    ports:
+      - "5432:5432" # Expose DB to your local machine
+
+  # app:
+  #   volumes:
+  #     # SYNC: This maps your local folder to the container. 
+  #     # Any change you save in VS Code updates inside the container instantly.
+  #     - ./src:/app/src
+  #   environment:
+  #     - ENVIRONMENT=development
+
+  # 3. Jupyter Notebook (Local Only)
+  jupyter:
+    build:
+      context: ./jupyter-env
+    user: root
+    ports:
+      - "8888:8888"
+    environment:
+      - JUPYTER_TOKEN=mysecrettoken
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - jupyter_config:/home/jovyan/.jupyter
+    depends_on:
+      - db
+      # - app
+
+volumes:
+  jupyter_config:

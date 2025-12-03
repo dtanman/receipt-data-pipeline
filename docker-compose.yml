@@ -1,0 +1,33 @@
+# manually copied from Gemini for learning!
+
+services:
+    # 1. database
+    db:
+        image: postgres:15-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: ${DB_USER:-postgres}
+            POSTGRES_PASSWORD: ${DB_PASS:-password}
+            POSTGRES_DB: ${DB_NAME:-email_db}
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        # resource limits to prevent OOM
+        deploy:
+            resources:
+                limits:
+                    memory: 256M
+
+    # # 2. python app, both extractor + transformer
+    # app:
+    #     build: src/.
+    #     # placeholder command first
+    #     # "keep container alive forever doing nothing for SSH or
+    #     # for future completed script"
+    #     command: tail -f /dev/null
+    #     depends_on:
+    #         - db
+    #     env_file:
+    #         - .env
+    
+volumes:
+    postgres_data:
